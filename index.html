@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YEMEN BOT AI - حلول الذكاء الاصطناعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- الأساسيات ---------- */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Cairo', sans-serif;}
+body {background-color:#f4f4f9; color:#333; overflow-x:hidden;}
+a {text-decoration:none;}
+img {display:block;}
+
+/* ---------- شريط الوقت ---------- */
+#datetimeTicker {
+  text-align:center; padding:12px; font-weight:600; font-size:1.1em; transition:opacity 0.4s ease;
+}
+
+/* ---------- شريط الأخبار (Ticker) ---------- */
+.news-ticker {
+  background: linear-gradient(90deg, #4e54c8, #8f94fb);
+  color:#fff; overflow:hidden; white-space:nowrap;
+  font-weight:600; padding:10px;
+}
+.news-ticker span {
+  display:inline-block;
+  animation: ticker 30s linear infinite;
+}
+@keyframes ticker {
+  0% {transform: translateX(-100%);}
+  100% {transform: translateX(100%);}
+}
+
+/* ---------- الهيدر مع الخلفية ---------- */
+header {
+  position:relative;
+  text-align:center;
+  color:#fff;
+  height:500px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:url('header-background.jpg') no-repeat center center/cover;
+}
+header .overlay {
+  position:relative;
+  z-index:2;
+  padding:20px;
+  background:rgba(0,0,0,0.4);
+  border-radius:15px;
+}
+header h1 {font-size:3em; margin-bottom:10px;}
+header p {max-width:650px; margin:auto; line-height:1.8; font-weight:600;}
+
+/* ---------- التنقل ---------- */
+nav {background:#333; text-align:center; padding:15px;}
+nav a {color:#fff; margin:0 15px; font-weight:600;}
+nav a:hover {color:#8f94fb;}
+
+/* ---------- الخدمات ---------- */
+section {padding:60px 20px; max-width:1200px; margin:auto;}
+h2 {text-align:center; margin-bottom:40px; color:#4e54c8;}
+.services {display:grid; grid-template-columns:repeat(auto-fit, minmax(270px,1fr)); gap:25px;}
+.service-card {
+  background:#fff; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  padding:25px; text-align:center; transition:0.3s;
+}
+.service-card:hover {transform:translateY(-8px); box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+.service-card h3 {color:#4e54c8; margin-bottom:10px;}
+.service-card p {line-height:1.7;}
+.section-img {width:100%; height:200px; object-fit:cover; border-radius:12px; margin-bottom:15px; transition: transform 0.3s ease;}
+.section-img:hover {transform:scale(1.05);}
+
+/* ---------- معرض الأعمال ---------- */
+.projects {display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:25px;}
+.project {
+  background:#fff; border-radius:12px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  text-align:center; transition:0.3s;
+}
+.project:hover {transform:scale(1.03);}
+.project a {color:#4e54c8; font-weight:700;}
+.project p {color:#555;}
+.project img {width:100%; height:200px; object-fit:cover; border-radius:12px; margin-bottom:10px; transition: transform 0.3s ease;}
+.project img:hover {transform:scale(1.05);}
+
+/* ---------- الاتصال بالأرقام ---------- */
+.contact-buttons {
+  display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin-top:20px;
+}
+.contact-buttons a {
+  display:flex; align-items:center; gap:8px;
+  padding:15px 25px; background:#e6f7e6; color:#25D366;
+  border-radius:10px; font-weight:600; font-size:1.1em;
+  text-decoration:none; transition:0.3s;
+}
+.contact-buttons a:hover {background:#d0f0d0; transform:translateY(-3px);}
+
+/* ---------- الفوتر ---------- */
+footer {
+  background:#333; color:#fff; text-align:center; padding:25px;
+  font-size:0.9em;
+}
+
+/* ---------- أيقونات واتساب ثابتة ---------- */
+.whatsapp-btn {
+  position:fixed; bottom:20px; width:60px; height:60px;
+  border-radius:50%; background:#25D366; display:flex;
+  align-items:center; justify-content:center;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+  z-index:999; animation:pulse 2s infinite;
+}
+.whatsapp-btn img {width:35px; height:35px;}
+.whatsapp-left {left:20px;}
+.whatsapp-right {right:20px;}
+@keyframes pulse {
+  0% {box-shadow:0 0 0 0 rgba(37,211,102,0.7);}
+  70% {box-shadow:0 0 0 15px rgba(37,211,102,0);}
+  100% {box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+/* ---------- تأثيرات ---------- */
+@keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+section, header, nav {animation:fadeIn 1s ease;}
+</style>
+</head>
+<body>
+
+<!-- شريط الوقت/التاريخ -->
+<div id="datetimeTicker"></div>
+
+<!-- شريط الأخبار -->
+<div class="news-ticker">
+  <span>🌐 تصميم مواقع إلكترونية احترافية — 🤖 برمجة بوتات ذكية — 🎨 تصميم هوية تجارية — 💬 ربط واتساب بالذكاء الاصطناعي</span>
+</div>
+
+<!-- زر قناة الواتساب -->
+<div style="text-align:center; margin:10px 0;">
+  <a href="https://whatsapp.com/channel/0029VaC0fe7IXnloZcTYYw24" target="_blank"
+     style="background:#25D366; color:#fff; padding:10px 20px; border-radius:8px; font-weight:700; text-decoration:none; transition:0.3s;">
+     📌 للانضمام إلى قناتنا على الواتساب اضغط هنا
+  </a>
+</div>
+
+<header>
+  <div class="overlay">
+    <h1>YEMEN BOT AI</h1>
+    <p>نصمم، نبرمج، ونربط الذكاء الاصطناعي بأعمالك لننقل شركتك إلى المستقبل الرقمي.</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#services">خدماتنا</a>
+  <a href="#projects">أعمالنا</a>
+  <a href="#contact">تواصل معنا</a>
+</nav>
+
+<section id="services">
+  <h2>خدماتنا</h2>
+  <div class="services">
+    <div class="service-card">
+      <img src="service1.jpg" alt="تصميم المواقع" class="section-img">
+      <h3>تصميم المواقع الإلكترونية</h3>
+      <p>مواقع عصرية سريعة ومتجاوبة، تعكس احترافية علامتك التجارية.</p>
+    </div>
+    <div class="service-card">
+      <img src="service2.jpg" alt="برمجة البوتات" class="section-img">
+      <h3>برمجة البوتات الذكية</h3>
+      <p>بوتات واتساب وفيسبوك وتيليجرام تعمل بالذكاء الاصطناعي لخدمة عملائك على مدار الساعة.</p>
+    </div>
+    <div class="service-card">
+      <img src="service3.jpg" alt="الهوية التجارية" class="section-img">
+      <h3>تصميم الهوية التجارية</h3>
+      <p>شعار وهوية بصرية مميزة تعبّر عن هوية مشروعك وتترك انطباعاً دائماً.</p>
+    </div>
+    <div class="service-card">
+      <img src="service4.jpg" alt="ربط الذكاء الاصطناعي" class="section-img">
+      <h3>ربط الذكاء الاصطناعي</h3>
+      <p>نربط الذكاء الاصطناعي بأنظمة المراسلة لديك لتصبح شركتك أكثر ذكاءً وسرعة.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>أعمالنا السابقة</h2>
+  <div class="projects">
+    <div class="project">
+      <img src="project1.jpg" alt="مؤسسة حازم">
+      <p>مؤسسة حازم للمقاولات العامة</p>
+      <a href="https://yemenbot.github.io/Hazim/" target="_blank">عرض الموقع</a>
+    </div>
+    <div class="project">
+      <img src="project2.jpg" alt="أبو حمير">
+      <p>أبو حمير للمقاولات</p>
+      <a href="https://al2017hamri.github.io/abuhameer/" target="_blank">عرض الموقع</a>
+    </div>
+    <div class="project">
+      <img src="project3.jpg" alt="أبو ركان">
+      <p>أبو ركان</p>
+      <a href="https://al2017hamri.github.io/-/" target="_blank">عرض الموقع</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>تواصل معنا</h2>
+  <p style="text-align:center;">يمكنك الاتصال مباشرة على الأرقام التالية:</p>
+  <div class="contact-buttons">
+    <a href="tel:+967779313305"><span>📞</span> 00967779313305</a>
+    <a href="tel:+967730596999"><span>📞</span> 00967730596999</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 YEMEN BOT AI - جميع الحقوق محفوظة
+</footer>
+
+<!-- أيقونات واتساب ثابتة -->
+<a href="https://wa.me/967779313305?text=مرحباً! أود معرفة المزيد عن خدمات YEMEN BOT AI" class="whatsapp-btn whatsapp-right" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="واتساب">
+</a>
+<a href="https://wa.me/967730596999?text=مرحباً! أود معرفة المزيد عن خدمات YEMEN BOT AI" class="whatsapp-btn whatsapp-left" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="واتساب">
+</a>
+
+<script>
+// تحويل الميلادي إلى هجري تقريبي
+function gregorianToHijri(date) {
+    const day = date.getDate();
+    const month = date.getMonth();
+    const year = date.getFullYear();
+    const jd = Math.floor((year + 4800 + Math.floor((month - 14) / 12)) * 365.25)
+             + Math.floor((367 * (month - 1 - 12 * Math.floor((month - 14)/12))) / 12)
+             - Math.floor(3 * Math.floor((year + 4900 + Math.floor((month - 14)/12)/100)) / 4)
+             + day - 32075;
+    const l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    const l1 = l - 10631 * n + 354;
+    const j = (Math.floor((10985 - l1) / 5316)) * (Math.floor((50 * l1) / 17719)) + (Math.floor(l1 / 5670)) * (Math.floor((43 * l1) / 15238));
+    const l2 = l1 - (Math.floor((30 - j)/15)) * (Math.floor((17719 * j)/50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j)/43)) + 29;
+    const m = Math.floor((24 * l2) / 709);
+    const d = l2 - Math.floor((709 * m)/24);
+    const y = 30 * n + j - 30;
+    const hijriMonths = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+    return {day:d, month:hijriMonths[m-1], year:y};
+}
+
+function updateTicker() {
+    const now = new Date();
+    let hours = now.getHours();
+    const minutes = now.getMinutes().toString().padStart(2,'0');
+    const ampm = hours >= 12 ? 'مساءً' : 'صباحاً';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    const timeStr = `<span style="color:red;">🕒 الساعة الآن: ${hours.toString().padStart(2,'0')}:${minutes} ${ampm}</span>`;
+
+    const dateGregorian = `<span style="color:#FFD700;">📅 التاريخ الميلادي: ${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getDate().toString().padStart(2,'0')}</span>`;
+
+    const hijri = gregorianToHijri(now);
+    const hijriStr = `🕌 التاريخ الهجري: <span style="color:#FF5733;">${hijri.day}</span> 
+                      <span style="color:#33C1FF;">${hijri.month}</span> 
+                      <span style="color:#28A745;">${hijri.year} هـ</span>`;
+
+    const messages = [timeStr, dateGregorian, hijriStr];
+    let index = 0;
+    const tickerDiv = document.getElementById('datetimeTicker');
+    tickerDiv.innerHTML = messages[index];
+
+    setInterval(() => {
+        index = (index + 1) % messages.length;
+        tickerDiv.style.opacity = 0;
+        setTimeout(() => {
+            tickerDiv.innerHTML = messages[index];
+            tickerDiv.style.opacity = 1;
+        }, 400);
+    }, 5000);
+}
+
+updateTicker();
+</script>
+</body>
+</html>
